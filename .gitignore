@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.js.map
+
+# Database files
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+logs/
+*.log
+
+# Environment and secrets
+.env
+config/secrets.json
+
+# OS files
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+
+# Cache
+.cache/

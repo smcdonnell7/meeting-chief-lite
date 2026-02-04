@@ -1,0 +1,28 @@
+# Meeting Chief Lite - Docker Compose
+# For local development and testing
+
+services:
+  meeting-chief-lite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meeting-chief-lite
+    environment:
+      # Otter.ai credentials
+      OTTER_EMAIL: ${OTTER_EMAIL}
+      OTTER_PASSWORD: ${OTTER_PASSWORD}
+      # OpenRouter API key for embeddings
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      # Database path
+      DATABASE_PATH: /data/meetings.db
+    volumes:
+      # Persist database
+      - meeting-chief-data:/data
+    # For MCP stdio transport, we don't expose ports
+    # The container runs in interactive mode
+    stdin_open: true
+    tty: true
+
+volumes:
+  meeting-chief-data:
+    driver: local

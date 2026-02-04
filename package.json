@@ -1,0 +1,32 @@
+{
+  "name": "meeting-chief-lite",
+  "version": "1.0.0",
+  "description": "Minimal meeting transcript sync and search MCP - Otter.ai to SQLite with semantic search",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "db:init": "node dist/scripts/init-db.js",
+    "sync": "node dist/scripts/sync-otter.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "^11.10.0",
+    "node-fetch": "^3.3.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "smcdonnell7",
+  "license": "MIT",
+  "private": true
+}
